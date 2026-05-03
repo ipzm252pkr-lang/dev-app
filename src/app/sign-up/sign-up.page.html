@@ -1,0 +1,73 @@
+<ion-content>
+  <div class="auth-wrapper">
+    <div class="top-section">
+      <button class="back-btn" routerLink="/login">← Назад</button>
+      <div class="logo">✨</div>
+      <h1>Створи акаунт</h1>
+      <p>Заповни дані щоб почати</p>
+    </div>
+
+    <div class="form-card">
+      <form [formGroup]="signUpForm">
+
+        <div class="input-group">
+            <label>Ім'я*</label>
+            <div class="input-box">
+                <span class="icon">👤</span>
+                <input type="text" formControlName="username" placeholder="Ім'я"/>
+            </div>
+        </div>
+
+        <div class="input-group">
+             <label>Телефон</label>
+            <div class="input-box">
+                <span class="icon">📱</span>
+                <input type="tel" formControlName="phone" placeholder="+380XXXXXXXXX"/>
+            </div>
+        </div>
+
+        <div class="input-group">
+          <label>Email*</label>
+          <div class="input-box">
+            <span class="icon">📧</span>
+            <input type="email" formControlName="email" placeholder="your@email.com"/>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Дата народження</label>
+          <div class="input-box">
+            <span class="icon">📅</span>
+            <input type="date" formControlName="birthDate"/>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Пароль*</label>
+          <div class="input-box">
+            <span class="icon">🔒</span>
+            <input [type]="showPass ? 'text' : 'password'" formControlName="password" placeholder="Мін. 6 символів"/>
+            <span class="toggle" (click)="showPass = !showPass">{{ showPass ? '🙈' : '👁️' }}</span>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Підтвердження паролю*</label>
+          <div class="input-box">
+            <span class="icon">🔒</span>
+            <input [type]="showPass2 ? 'text' : 'password'" formControlName="confirmPassword" placeholder="Повтори пароль"/>
+            <span class="toggle" (click)="showPass2 = !showPass2">{{ showPass2 ? '🙈' : '👁️' }}</span>
+          </div>
+          <div class="error-msg" *ngIf="passwordMismatch">Паролі не співпадають</div>
+        </div>
+
+        <div class="error-msg" *ngIf="errorMsg">{{ errorMsg }}</div>
+
+        <button class="btn-primary" (click)="onSignUp()" [disabled]="signUpForm.invalid">
+          Зареєструватися
+        </button>
+
+      </form>
+    </div>
+  </div>
+</ion-content>

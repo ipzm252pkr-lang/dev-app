@@ -1,27 +1,127 @@
-#container {
-  text-align: center;
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
 
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+* {
+  font-family: 'Nunito', sans-serif;
 }
 
-#container strong {
+ion-header ion-toolbar {
+  --background: #ffffff;
+  --color: #1a1a2e;
+
+  ion-title {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+  }
+}
+
+ion-content {
+  --background: #f0f2ff;
+}
+
+.header-bg {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 16px 20px 24px;
+
+  .subtitle {
+    color: rgba(255,255,255,0.9);
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+    font-family: 'Nunito', sans-serif;
+  }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+  color: #888;
+
+  .empty-icon { font-size: 64px; margin-bottom: 16px; }
+  p {
+    text-align: center;
+    font-size: 16px;
+    line-height: 1.6;
+    font-family: 'Nunito', sans-serif;
+  }
+}
+
+.tasks-container {
+  padding: 16px;
+}
+
+ion-item-sliding {
+  margin-bottom: 12px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.task-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+  cursor: pointer;
+  margin-bottom: 12px; 
+
+  &.color-0 { background: #d4f1f4; }
+  &.color-1 { background: #ffd6e0; }
+  &.color-2 { background: #d4edda; }
+  &.color-3 { background: #fff3cd; }
+  &.color-4 { background: #e2d9f3; }
+
+  ion-checkbox {
+    flex-shrink: 0;
+  }
+
+  .task-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    text-align: left;
+
+    .task-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1a1a2e;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    .task-desc {
+      font-size: 13px;
+      color: #666;
+      margin-top: 3px;
+      font-family: 'Nunito', sans-serif;
+    }
+  }
+
+  &.completed {
+    opacity: 0.5;
+    .task-title { text-decoration: line-through; }
+  }
+}
+
+ion-fab-button {
+  --background: linear-gradient(135deg, #667eea, #764ba2);
+  --box-shadow: 0 6px 20px rgba(102,126,234,0.5);
+}
+
+.delete-btn {
+  background: none;
+  border: none;
   font-size: 20px;
-  line-height: 26px;
-}
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: background 0.2s;
+  flex-shrink: 0;
 
-#container p {
-  font-size: 16px;
-  line-height: 22px;
-
-  color: #8c8c8c;
-
-  margin: 0;
-}
-
-#container a {
-  text-decoration: none;
+  &:hover {
+    background: rgba(0,0,0,0.08);
+  }
 }

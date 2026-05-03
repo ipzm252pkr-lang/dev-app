@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+* {
+  font-family: 'Nunito', sans-serif;
+}
+
+ion-header ion-toolbar {
+  --background: #ffffff;
+  --color: #1a1a2e;
+
+  ion-title {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+  }
+}
+
+ion-content {
+  --background: #f0f2ff;
+}
+
+.form-wrapper {
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 20px;  
+
+  .field-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #667eea;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding-left: 4px;
+  }
+
+  .input-box {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 4px 12px;
+    box-shadow: 0 4px 15px rgba(102,126,234,0.12);
+    border: 2px solid transparent;
+    transition: border 0.2s;
+
+    &:focus-within {
+      border: 2px solid #667eea;
+    }
+
+    ion-input, ion-textarea {
+      --color: #1a1a2e;
+      --placeholder-color: #aab;
+      --placeholder-opacity: 1;
+      font-family: 'Nunito', sans-serif;
+      font-size: 15px;
+    }
+  }
+
+  .textarea-box {
+    padding: 8px 12px;
+  }
+
+  .error-text {
+    font-size: 12px;
+    color: #e74c3c;
+    padding-left: 4px;
+  }
+}
+
+.save-btn {
+  margin-top: 8px;
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  font-size: 16px;
+  font-weight: 800;
+  font-family: 'Nunito', sans-serif;
+  box-shadow: 0 6px 20px rgba(102,126,234,0.4);
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+
+  &:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
