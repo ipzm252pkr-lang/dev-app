@@ -1,27 +1,72 @@
-#container {
-  text-align: center;
-
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+ion-content {
+  --background: #e0e0e0;
 }
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
-}
+.card {
+  background: #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 110px 24px 48px;
+  min-height: 100vh;
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
 
-#container p {
-  font-size: 16px;
-  line-height: 22px;
+  .logo {
+    margin-bottom: 80px;
+    img {
+      width: 300px;
+    }
+  }
 
-  color: #8c8c8c;
+  .avatar {
+    margin-bottom: 20px;
+    img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 6px solid #1a4fd6;
+      object-fit: cover;
+    }
+  }
 
-  margin: 0;
-}
+  h1 {
+    font-size: 40px;
+    font-weight: 800;
+    text-align: center;
+    margin: 0 0 8px 0;
+    color: #111;
+    line-height: 1.2;
+  }
 
-#container a {
-  text-decoration: none;
+  .role {
+    color: #777;
+    font-size: 15px;
+    margin: 0 0 4px 0;
+  }
+
+  .group {
+    color: #555;
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .spacer {
+    flex: 1;
+  }
+
+  .contacts {
+    width: 100%;
+    padding: 0 8px;
+
+    p {
+      margin: 8px 0;
+      font-size: 15px;
+      color: #222;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+  }
 }
