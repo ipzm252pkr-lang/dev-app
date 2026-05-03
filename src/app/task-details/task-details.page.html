@@ -1,0 +1,49 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+    </ion-buttons>
+    <ion-title>{{ isEdit ? '✏️ Редагування' : '✨ Нове завдання' }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="goBack()">
+        <ion-icon name="close-outline" style="font-size: 28px; color: #667eea;"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="form-wrapper">
+    <form [formGroup]="form">
+
+      <div class="field-group">
+        <label class="field-label">Назва завдання *</label>
+        <div class="input-box">
+          <ion-input
+            formControlName="title"
+            type="text"
+            placeholder="Введи назву завдання...">
+          </ion-input>
+        </div>
+        <span class="error-text" *ngIf="form.get('title')?.invalid && form.get('title')?.touched">
+          Назва обов'язкова
+        </span>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Опис</label>
+        <div class="input-box textarea-box">
+          <ion-textarea
+            formControlName="description"
+            rows="4"
+            placeholder="Додай опис (необов'язково)...">
+          </ion-textarea>
+        </div>
+      </div>
+
+      <button class="save-btn" (click)="save()" [disabled]="form.invalid">
+        {{ isEdit ? '💾 Зберегти зміни' : '➕ Додати завдання' }}
+      </button>
+
+    </form>
+  </div>
+</ion-content>
