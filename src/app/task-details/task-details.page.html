@@ -1,0 +1,103 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ isEdit ? '✏️ Редагування' : '✨ Нове завдання' }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="goBack()">
+        <ion-icon name="close-outline" style="font-size: 28px; color: #667eea;"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="form-wrapper">
+    <form [formGroup]="form">
+
+      <div class="field-group">
+        <label class="field-label">Назва завдання *</label>
+        <div class="input-box input-with-mic" [class.active-listening]="isListeningTitle">
+          <ion-input
+            formControlName="title"
+            type="text"
+            placeholder="Введи назву завдання...">
+          </ion-input>
+          <button class="mic-btn"
+                  (click)="toggleVoiceTitle()"
+                  [class.listening]="isListeningTitle">
+            <ion-icon [name]="isListeningTitle ? 'stop-circle-outline' : 'mic-outline'"></ion-icon>
+          </button>
+        </div>
+        <span class="error-text" *ngIf="form.get('title')?.invalid && form.get('title')?.touched">
+          Назва обов'язкова
+        </span>
+        <div class="listening-indicator" *ngIf="isListeningTitle">
+          <ion-icon name="radio-outline"></ion-icon>
+          <span>Слухаю назву... натисни ⏹ щоб зупинити</span>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Опис</label>
+        <div class="input-box textarea-box input-with-mic" [class.active-listening]="isListeningDesc">
+          <ion-textarea
+            formControlName="description"
+            rows="3"
+            placeholder="Додай опис (необов'язково)...">
+          </ion-textarea>
+          <button class="mic-btn"
+                  (click)="toggleVoiceDesc()"
+                  [class.listening]="isListeningDesc">
+            <ion-icon [name]="isListeningDesc ? 'stop-circle-outline' : 'mic-outline'"></ion-icon>
+          </button>
+        </div>
+        <div class="listening-indicator" *ngIf="isListeningDesc">
+          <ion-icon name="radio-outline"></ion-icon>
+          <span>Слухаю опис... натисни ⏹ щоб зупинити</span>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">📅 Дата та час виконання</label>
+        <div class="input-box">
+          <ion-input
+            formControlName="dueDate"
+            type="datetime-local">
+          </ion-input>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">📷 Фото</label>
+
+        <div class="photo-preview" *ngIf="displayPhotoSrc">
+          <img [src]="displayPhotoSrc" alt="Фото завдання" />
+          <button class="remove-photo-btn" (click)="removePhoto()">✕</button>
+        </div>
+
+        <div class="photo-buttons" *ngIf="!displayPhotoSrc">
+          <button class="photo-btn" (click)="takePhoto()">
+            <ion-icon name="camera-outline"></ion-icon> Камера
+          </button>
+          <button class="photo-btn" (click)="pickFromGallery()">
+            <ion-icon name="images-outline"></ion-icon> Галерея
+          </button>
+        </div>
+
+        <div class="photo-change-row" *ngIf="displayPhotoSrc">
+          <button class="photo-btn small" (click)="takePhoto()">
+            <ion-icon name="camera-outline"></ion-icon> Камера
+          </button>
+          <button class="photo-btn small" (click)="pickFromGallery()">
+            <ion-icon name="images-outline"></ion-icon> Галерея
+          </button>
+        </div>
+      </div>
+
+      <button class="save-btn" (click)="save()"
+              [disabled]="form.invalid || isListeningTitle || isListeningDesc">
+        {{ isEdit ? '💾 Зберегти зміни' : '➕ Додати завдання' }}
+      </button>
+
+    </form>
+  </div>
+</ion-content>
