@@ -1,0 +1,48 @@
+<ion-content>
+  <div class="auth-wrapper">
+    <div class="top-section">
+      <div class="logo">✅</div>
+      <h1>З поверненням!</h1>
+      <p>Увійди щоб керувати своїми завданнями</p>
+    </div>
+
+    <div class="form-card">
+      <form [formGroup]="loginForm">
+
+        <div class="input-group">
+          <label>Email</label>
+          <div class="input-box">
+            <span class="icon">📧</span>
+            <input type="email" formControlName="email" placeholder="your@email.com"/>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Пароль</label>
+          <div class="input-box">
+            <span class="icon">🔒</span>
+            <input [type]="showPass ? 'text' : 'password'" formControlName="password" placeholder="••••••••"/>
+            <span class="toggle" (click)="showPass = !showPass">{{ showPass ? '🙈' : '👁️' }}</span>
+          </div>
+        </div>
+
+        <div class="forgot-row">
+          <span class="forgot-link" (click)="onForgotPassword()">Забув пароль?</span>
+        </div>
+
+        <div class="error-msg" *ngIf="errorMsg">{{ errorMsg }}</div>
+
+        <button class="btn-primary" (click)="onLogin()" [disabled]="loginForm.invalid">
+          Увійти
+        </button>
+
+        <div class="divider"><span>або</span></div>
+
+        <button class="btn-secondary" routerLink="/sign-up">
+          Створити акаунт
+        </button>
+
+      </form>
+    </div>
+  </div>
+</ion-content>

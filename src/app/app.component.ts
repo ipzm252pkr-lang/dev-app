@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
+import { Storage } from '@ionic/storage-angular';
 
 @Component({
   selector: 'app-root',
@@ -7,5 +9,18 @@ import { Component } from '@angular/core';
   standalone: false,
 })
 export class AppComponent {
-  constructor() {}
+  constructor(
+    private translate: TranslateService,
+    private storage: Storage,
+  ) {
+    this.initApp();
+  }
+
+  async initApp() {
+    const storage = await this.storage.create();
+    this.translate.addLangs(['uk', 'en']);
+    this.translate.setDefaultLang('uk');
+    const savedLang = await storage.get('appLang');
+    this.translate.use(savedLang ?? 'uk');
+  }
 }

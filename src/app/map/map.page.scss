@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+* { font-family: 'Nunito', sans-serif; }
+
+ion-header ion-toolbar {
+  --background: #ffffff;
+  --color: #1a1a2e;
+  box-shadow: 0 2px 12px rgba(102, 126, 234, 0.08);
+  ion-title { font-weight: 800; font-size: 18px; }
+}
+
+ion-content {
+  --background: #616fb0;
+  --padding-top: 0;
+  --padding-bottom: 0;
+  position: relative;
+}
+
+#google-map {
+  width: 100%;
+  height: calc(100vh - 120px);
+}
+
+.mode-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #667eea;
+  color: white;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  ion-icon { font-size: 18px; }
+
+  span { flex: 1; }
+
+  .show-all-btn {
+    background: rgba(255,255,255,0.25);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    cursor: pointer;
+  }
+}
+
+.legend {
+  position: absolute;
+  bottom: 30px;
+  left: 16px;
+  background: white;
+  border-radius: 14px;
+  padding: 10px 14px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 10;
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1a1a2e;
+  }
+
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+}

@@ -1,0 +1,45 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon name="arrow-back-outline" style="font-size:24px;color:#667eea;"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>{{ 'MAP' | translate }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="toggleNearby()" [disabled]="loadingNearby">
+        <ion-icon
+          [name]="showingNearby ? 'eye-off-outline' : 'navigate-circle-outline'"
+          style="font-size:26px;color:#667eea;">
+        </ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="mode-banner" *ngIf="showingNearby">
+    <ion-icon name="navigate-circle-outline"></ion-icon>
+    <span>{{ 'NEARBY' | translate }}</span>
+    <button class="show-all-btn" (click)="toggleNearby()">
+      {{ 'SHOW_ALL' | translate }}
+    </button>
+  </div>
+
+  <div id="google-map"></div>
+
+  <div class="legend">
+    <div class="legend-item">
+      <span class="dot" style="background:#667eea;"></span> 📚 {{ 'CAT_STUDY' | translate }}
+    </div>
+    <div class="legend-item">
+      <span class="dot" style="background:#f093fb;"></span> 💼 {{ 'CAT_WORK' | translate }}
+    </div>
+    <div class="legend-item">
+      <span class="dot" style="background:#43e97b;"></span> 🏠 {{ 'CAT_HOME' | translate }}
+    </div>
+    <div class="legend-item">
+      <span class="dot" style="background:#fa709a;"></span> 📌 {{ 'CAT_OTHER' | translate }}
+    </div>
+  </div>
+</ion-content>

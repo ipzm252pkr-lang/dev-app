@@ -1,0 +1,129 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ isEdit ? ('EDIT_TASK' | translate) : ('NEW_TASK' | translate) }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="goBack()">
+        <ion-icon name="close-outline" style="font-size: 28px; color: #667eea;"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="form-wrapper">
+    <form [formGroup]="form">
+
+      <div class="field-group">
+        <label class="field-label">{{ 'TITLE' | translate }} *</label>
+        <div class="input-box input-with-mic" [class.active-listening]="isListeningTitle">
+          <ion-input formControlName="title" type="text"
+                     [placeholder]="'TITLE_PLACEHOLDER' | translate">
+          </ion-input>
+          <button class="mic-btn" (click)="toggleVoiceTitle()" [class.listening]="isListeningTitle">
+            <ion-icon [name]="isListeningTitle ? 'stop-circle-outline' : 'mic-outline'"></ion-icon>
+          </button>
+        </div>
+        <span class="error-text" *ngIf="form.get('title')?.invalid && form.get('title')?.touched">
+          {{ 'TITLE_REQUIRED' | translate }}
+        </span>
+        <div class="listening-indicator" *ngIf="isListeningTitle">
+          <ion-icon name="radio-outline"></ion-icon>
+          <span>{{ 'VOICE_LISTENING_TITLE' | translate }} {{ 'VOICE_STOP' | translate }}</span>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">{{ 'DESCRIPTION' | translate }}</label>
+        <div class="input-box textarea-box input-with-mic" [class.active-listening]="isListeningDesc">
+          <ion-textarea formControlName="description" rows="3"
+                        [placeholder]="'DESC_PLACEHOLDER' | translate">
+          </ion-textarea>
+          <button class="mic-btn" (click)="toggleVoiceDesc()" [class.listening]="isListeningDesc">
+            <ion-icon [name]="isListeningDesc ? 'stop-circle-outline' : 'mic-outline'"></ion-icon>
+          </button>
+        </div>
+        <div class="listening-indicator" *ngIf="isListeningDesc">
+          <ion-icon name="radio-outline"></ion-icon>
+          <span>{{ 'VOICE_LISTENING_DESC' | translate }} {{ 'VOICE_STOP' | translate }}</span>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">📅 {{ 'DUE_DATE' | translate }}</label>
+        <div class="input-box">
+          <ion-input formControlName="dueDate" type="datetime-local"></ion-input>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">{{ 'CATEGORY' | translate }}</label>
+        <div class="category-row">
+          <button *ngFor="let cat of categories"
+                  type="button"
+                  class="cat-btn"
+                  [class.active]="form.get('category')?.value === cat.value"
+                  (click)="form.patchValue({ category: cat.value })">
+            <span class="cat-icon">{{ cat.icon }}</span>
+            <span>{{ cat.labelKey | translate }}</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">📍 {{ 'GEOLOCATION' | translate }}</label>
+
+        <div class="location-info" *ngIf="latitude && longitude">
+          <ion-icon name="location" style="color:#27ae60; font-size:18px;"></ion-icon>
+          <span>{{ latitude | number:'1.4-4' }}, {{ longitude | number:'1.4-4' }}</span>
+          <button class="remove-loc-btn" (click)="removeLocation()">✕</button>
+        </div>
+
+        <button class="photo-btn" (click)="getLocation()" [disabled]="loadingLocation">
+          <ion-icon name="locate-outline"></ion-icon>
+          {{ loadingLocation ? '...' : ('GET_LOCATION' | translate) }}
+        </button>
+
+        <div class="mini-map-section">
+          <label class="field-label" style="margin-top:14px;margin-bottom:8px;font-size:12px;color:#888;">
+            або вибери точку на карті:
+          </label>
+          <div id="mini-map"></div>
+          <p class="mini-map-hint">👆 Тапни на карту щоб вибрати місце</p>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">📷 {{ 'PHOTO' | translate }}</label>
+
+        <div class="photo-preview" *ngIf="displayPhotoSrc">
+          <img [src]="displayPhotoSrc" alt="Фото завдання" />
+          <button class="remove-photo-btn" (click)="removePhoto()">✕</button>
+        </div>
+
+        <div class="photo-buttons" *ngIf="!displayPhotoSrc">
+          <button class="photo-btn" (click)="takePhoto()">
+            <ion-icon name="camera-outline"></ion-icon> {{ 'CAMERA' | translate }}
+          </button>
+          <button class="photo-btn" (click)="pickFromGallery()">
+            <ion-icon name="images-outline"></ion-icon> {{ 'GALLERY' | translate }}
+          </button>
+        </div>
+
+        <div class="photo-change-row" *ngIf="displayPhotoSrc">
+          <button class="photo-btn small" (click)="takePhoto()">
+            <ion-icon name="camera-outline"></ion-icon> {{ 'CAMERA' | translate }}
+          </button>
+          <button class="photo-btn small" (click)="pickFromGallery()">
+            <ion-icon name="images-outline"></ion-icon> {{ 'GALLERY' | translate }}
+          </button>
+        </div>
+      </div>
+
+      <button class="save-btn" (click)="save()"
+              [disabled]="form.invalid || isListeningTitle || isListeningDesc">
+        {{ isEdit ? ('SAVE' | translate) : ('ADD' | translate) }}
+      </button>
+
+    </form>
+  </div>
+</ion-content>
